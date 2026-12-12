@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101C36">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <title>Teacher Dashboard · RISEUP – VHSS</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Teacher navigation">
+      <div class="sidebar-head">
+        <a class="brand light" href="../index.html">
+          <span class="brand-mark">R</span>
+          <span>RISEUP <small>VHSS</small></span>
+        </a>
+      </div>
+
+      <div class="sidebar-role">
+        <span>Teacher Portal</span>
+        <strong id="sidebar-teacher-name">Loading…</strong>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-section="overview">Overview</button>
+        <button type="button" class="nav-item" data-section="classes">My Classes</button>
+        <button type="button" class="nav-item" data-section="students">Students</button>
+        <button type="button" class="nav-item" data-section="morning">Morning Monitoring</button>
+        <button type="button" class="nav-item" data-section="reports">Study Reports</button>
+        <button type="button" class="nav-item" data-section="profile">Profile</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button id="logout" type="button" class="btn secondary full">Sign out</button>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="main-topbar">
+        <div class="main-topbar-left">
+          <button id="menu-toggle" type="button" class="menu-toggle" aria-label="Open menu">☰</button>
+          <div class="main-topbar-title">
+            <h2 id="page-title">Overview</h2>
+            <p>Assigned classes only · Vivekananda Higher Secondary School</p>
+          </div>
+        </div>
+        <div class="main-topbar-right">
+          <span id="ist-clock" class="ist-clock">IST</span>
+          <button id="refresh-btn" type="button" class="btn outline sm">Refresh</button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- OVERVIEW -->
+        <section id="sec-overview" class="page-section">
+          <div class="kpi-grid">
+            <article class="kpi-card accent">
+              <span>Assigned Classes</span>
+              <strong id="kpi-classes">0</strong>
+            </article>
+            <article class="kpi-card">
+              <span>Students in My Classes</span>
+              <strong id="kpi-students">0</strong>
+            </article>
+            <article class="kpi-card success">
+              <span>Today's Check-ins</span>
+              <strong id="kpi-checkins">0</strong>
+            </article>
+            <article class="kpi-card danger">
+              <span>Missed Check-in</span>
+              <strong id="kpi-missed">0</strong>
+            </article>
+            <article class="kpi-card">
+              <span>Started Studying</span>
+              <strong id="kpi-studying">0</strong>
+            </article>
+            <article class="kpi-card">
+              <span>Total Study Today</span>
+              <strong id="kpi-study-time">0m</strong>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Class-wise Today Summary</h3>
+                <p>Live participation across your Principal-assigned classes</p>
+              </div>
+            </div>
+            <div id="overview-classes-list" class="grid-2">
+              <div class="empty-state">Loading assigned classes…</div>
+            </div>
+          </article>
+        </section>
+
+        <!-- MY CLASSES -->
+        <section id="sec-classes" class="page-section" hidden>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Assigned Classes</h3>
+                <p>Select a class to inspect student activity</p>
+              </div>
+            </div>
+            <div id="my-classes-grid" class="grid-3"></div>
+          </article>
+
+          <article class="panel" id="class-detail-panel" hidden>
+            <div class="panel-head">
+              <div>
+                <h3 id="class-detail-title">Class Students</h3>
+                <p id="class-detail-sub">Today's morning and study activity</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Roll No</th>
+                    <th>Student Name</th>
+                    <th>Wake Status</th>
+                    <th>Check-in Time</th>
+                    <th>Study Status</th>
+                    <th>Study Duration</th>
+                    <th>History</th>
+                  </tr>
+                </thead>
+                <tbody id="class-detail-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- STUDENTS -->
+        <section id="sec-students" class="page-section" hidden>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Students in Assigned Classes</h3>
+                <p>Search by roll number or verified student name</p>
+              </div>
+            </div>
+            <div class="filter-bar">
+              <input id="student-search" type="search" placeholder="Search roll number or name…">
+              <select id="student-class-filter">
+                <option value="">All assigned classes</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Roll No</th>
+                    <th>Student Name</th>
+                    <th>Class</th>
+                    <th>Today Wake</th>
+                    <th>Today Study</th>
+                    <th>7-Day Study</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="students-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- MORNING MONITORING -->
+        <section id="sec-morning" class="page-section" hidden>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Morning Monitoring</h3>
+                <p>View check-in status for any date (Asia/Kolkata)</p>
+              </div>
+            </div>
+            <div class="filter-bar">
+              <input id="monitor-date" type="date">
+              <select id="monitor-class">
+                <option value="">All assigned classes</option>
+              </select>
+              <select id="monitor-status">
+                <option value="">All wake statuses</option>
+                <option value="confirmed">Checked In</option>
+                <option value="late">Late Check-in</option>
+                <option value="missed">Missed</option>
+                <option value="pending">Not Checked In</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Roll No</th>
+                    <th>Student Name</th>
+                    <th>Class</th>
+                    <th>Wake Status</th>
+                    <th>Check-in Time (IST)</th>
+                    <th>Study Status</th>
+                    <th>Study Duration</th>
+                  </tr>
+                </thead>
+                <tbody id="morning-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- STUDY REPORTS -->
+        <section id="sec-reports" class="page-section" hidden>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Assigned-Class Study Reports</h3>
+                <p>Export daily or 7-day reports for your assigned classes</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button id="export-csv-btn" type="button" class="btn outline sm">Export CSV</button>
+                <button id="export-pdf-btn" type="button" class="btn secondary-dark sm">Export PDF</button>
+              </div>
+            </div>
+            <div class="filter-bar">
+              <select id="report-period">
+                <option value="daily">Daily Report (Selected Date)</option>
+                <option value="weekly">Weekly Summary (Last 7 Days)</option>
+              </select>
+              <input id="report-date" type="date">
+              <select id="report-class">
+                <option value="">All assigned classes</option>
+              </select>
+            </div>
+            <div id="report-summary-chart" style="margin-bottom:18px"></div>
+            <div class="table-wrap">
+              <table>
+                <thead id="report-thead"></thead>
+                <tbody id="report-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- PROFILE -->
+        <section id="sec-profile" class="page-section" hidden>
+          <article class="panel" style="max-width:560px">
+            <div class="panel-head">
+              <div>
+                <h3>Teacher Profile</h3>
+                <p>Account and class assignment details</p>
+              </div>
+            </div>
+            <div style="display:grid;gap:12px;font-size:14px">
+              <div><span class="muted">Name:</span> <strong id="prof-name">—</strong></div>
+              <div><span class="muted">Role:</span> <span class="badge badge-navy">Teacher</span></div>
+              <div><span class="muted">Assigned Classes:</span> <strong id="prof-classes">—</strong></div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Student History Modal -->
+  <dialog id="student-history-dialog" class="app-dialog wide">
+    <div class="dialog-body">
+      <div class="panel-head" style="margin-bottom:0">
+        <div>
+          <h3 id="hist-modal-title">Student History</h3>
+          <p id="hist-modal-sub" class="muted"></p>
+        </div>
+        <button id="close-hist-modal" type="button" class="btn outline sm">Close</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Wake Status</th>
+              <th>Check-in Time</th>
+              <th>Study Status</th>
+              <th>Sessions</th>
+              <th>Study Duration</th>
+            </tr>
+          </thead>
+          <tbody id="hist-modal-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="../js/teacher.js"></script>
+</body>
+</html>

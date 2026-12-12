@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101C36">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <title>Principal Login · RISEUP – VHSS</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="landing">
+  <header class="topbar">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">R</span>
+      <span>RISEUP <small>VHSS</small></span>
+    </a>
+    <a class="text-link" href="../login.html">Student / Teacher Login</a>
+  </header>
+
+  <main class="auth-wrap">
+    <section class="auth-card" style="color:var(--ink)">
+      <div class="eyebrow">PRINCIPAL ADMINISTRATION PORTAL</div>
+      <h1>Principal Sign In</h1>
+      <p class="muted">Authorized school administration access for Vivekananda Higher Secondary School.</p>
+
+      <form id="principal-login-form" novalidate>
+        <label>
+          Principal Official Email
+          <input
+            type="email"
+            name="email"
+            required
+            autocomplete="username"
+            placeholder="principal@vhss.edu">
+        </label>
+
+        <label>
+          Password
+          <div class="input-pass-wrap">
+            <input
+              id="principal-password"
+              type="password"
+              name="password"
+              required
+              autocomplete="current-password"
+              placeholder="Enter your password">
+            <button type="button" class="toggle-pass" data-target="principal-password">Show</button>
+          </div>
+        </label>
+
+        <button class="btn primary full" type="submit">Sign In to Principal Dashboard</button>
+        <p id="principal-login-message" class="message" role="status"></p>
+      </form>
+
+      <div class="notice">
+        Restricted access: Only verified active Principal accounts can access this portal. Students and teachers will be signed out if they attempt to sign in here.
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="../js/principal-login.js"></script>
+</body>
+</html>

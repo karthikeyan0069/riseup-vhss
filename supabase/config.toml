@@ -1,0 +1,17 @@
+# Supabase CLI project configuration for RISEUP – VHSS
+# Linked to the existing hosted project; this file does not contain secrets.
+project_id = "ayaieihxudjmjpmbncik"
+
+[api]
+enabled = true
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+major_version = 17
+
+[functions]
+# JWT verification remains enabled by default for application functions.
+# The one-time bootstrap-principal function is temporarily configured in the
+# Supabase Dashboard only during private recovery, then deleted.

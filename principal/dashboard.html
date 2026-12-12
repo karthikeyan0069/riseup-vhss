@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101C36">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <title>Principal Dashboard · RISEUP – VHSS</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Principal navigation">
+      <div class="sidebar-head">
+        <a class="brand light" href="../index.html">
+          <span class="brand-mark">R</span>
+          <span>RISEUP <small>VHSS</small></span>
+        </a>
+      </div>
+
+      <div class="sidebar-role">
+        <span>Principal Administration</span>
+        <strong id="sidebar-principal-name">Loading…</strong>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-section="overview">Overview</button>
+        <button type="button" class="nav-item" data-section="registrations">
+          <span>Student Registrations</span>
+          <span class="nav-badge" id="nav-pending-badge">0</span>
+        </button>
+        <button type="button" class="nav-item" data-section="students">Student Management</button>
+        <button type="button" class="nav-item" data-section="wakeup">Daily Wake-up Reports</button>
+        <button type="button" class="nav-item" data-section="study">Study Monitoring</button>
+        <button type="button" class="nav-item" data-section="classes">Class-wise Reports</button>
+        <button type="button" class="nav-item" data-section="teachers">Teacher Management</button>
+        <button type="button" class="nav-item" data-section="attendance">Daily Attendance</button>
+        <button type="button" class="nav-item" data-section="analytics">Weekly Analytics</button>
+        <button type="button" class="nav-item" data-section="notifications">Notifications</button>
+        <button type="button" class="nav-item" data-section="audit">Audit Logs</button>
+        <button type="button" class="nav-item" data-section="settings">School Settings</button>
+        <button type="button" class="nav-item" data-section="profile">Profile & Logout</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button id="logout" type="button" class="btn secondary full">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="main-topbar">
+        <div class="main-topbar-left">
+          <button id="menu-toggle" type="button" class="menu-toggle" aria-label="Open menu">☰</button>
+          <div class="main-topbar-title">
+            <h2 id="page-title">Overview</h2>
+            <p>Vivekananda Higher Secondary School · Karur, Tamil Nadu</p>
+          </div>
+        </div>
+        <div class="main-topbar-right">
+          <span id="ist-clock" class="ist-clock">IST</span>
+          <button id="refresh" type="button" class="btn outline sm">Refresh</button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- 1. OVERVIEW -->
+        <section id="sec-overview" class="page-section">
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <span>Total Registered Students</span>
+              <strong id="kpi-total-registered">—</strong>
+              <small>All submitted requests</small>
+            </article>
+            <article class="kpi-card accent">
+              <span>Approved Students</span>
+              <strong id="kpi-approved">—</strong>
+              <small>Verified enrollments</small>
+            </article>
+            <article class="kpi-card warning">
+              <span>Pending Registrations</span>
+              <strong id="kpi-pending">—</strong>
+              <small>Awaiting verification</small>
+            </article>
+            <article class="kpi-card danger">
+              <span>Rejected Registrations</span>
+              <strong id="kpi-rejected">—</strong>
+              <small>Declined requests</small>
+            </article>
+            <article class="kpi-card success">
+              <span>Active Students</span>
+              <strong id="kpi-active">—</strong>
+              <small>Enabled accounts</small>
+            </article>
+            <article class="kpi-card accent">
+              <span>Pilot Capacity</span>
+              <strong id="kpi-capacity">—</strong>
+              <small id="kpi-capacity-sub">100 max</small>
+            </article>
+            <article class="kpi-card success">
+              <span>Today's Wake-up Confirmations</span>
+              <strong id="kpi-checkins">—</strong>
+              <small>On-time + Late</small>
+            </article>
+            <article class="kpi-card success">
+              <span>On-time Check-ins</span>
+              <strong id="kpi-ontime">—</strong>
+              <small>Before 7:00 AM IST</small>
+            </article>
+            <article class="kpi-card warning">
+              <span>Late Check-ins</span>
+              <strong id="kpi-late">—</strong>
+              <small>After 7:00 AM IST</small>
+            </article>
+            <article class="kpi-card danger">
+              <span>Missed Check-ins</span>
+              <strong id="kpi-missed">—</strong>
+              <small>No report today</small>
+            </article>
+            <article class="kpi-card">
+              <span>Today's Study Hours</span>
+              <strong id="kpi-study-hours">0.0 hrs</strong>
+              <small id="kpi-study-sub">0m school-wide</small>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Class Participation Today</h3>
+                  <p>Morning check-ins by class section</p>
+                </div>
+                <button type="button" class="btn outline sm" data-jump="classes">Class Reports</button>
+              </div>
+              <div id="overview-class-chart"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Pending Verification Queue</h3>
+                  <p>Latest student requests awaiting approval</p>
+                </div>
+                <button type="button" class="btn outline sm" data-jump="registrations">View All</button>
+              </div>
+              <div id="overview-pending-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 2. STUDENT REGISTRATIONS -->
+        <section id="sec-registrations" class="page-section" hidden>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Student Registration Requests</h3>
+                <p>Verify roll numbers and classes against official school records before approval</p>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                <span class="badge badge-warning" id="queue-count">Loading…</span>
+                <button id="reg-export-csv" type="button" class="btn outline sm">Export CSV</button>
+              </div>
+            </div>
+            <div class="filter-bar">
+              <input id="reg-search" type="search" placeholder="Search roll number, verified name, or reason…">
+              <select id="reg-status-filter">
+                <option value="pending">Pending only</option>
+                <option value="">All statuses</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+              </select>
+              <select id="reg-class-filter">
+                <option value="">All classes</option>
+                <option value="9">Class 9</option>
+                <option value="10">Class 10</option>
+                <option value="11">Class 11</option>
+                <option value="12">Class 12</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Roll Number</th>
+                    <th>Class</th>
+                    <th>Registration Date (IST)</th>
+                    <th>Status</th>
+                    <th>Verified Name / Rejection Reason</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="reg-table-body">
+                  <tr><td colspan="6" class="muted">Loading registrations…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- 3. STUDENT MANAGEMENT -->
+        <section id="sec-students" class="page-section" hidden>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Student Management</h3>
+                <p>View verified student profiles, activity history, and manage account status</p>
+              </div>
+              <button id="stu-export-csv" type="button" class="btn outline sm">Export CSV</button>
+            </div>
+            <div class="filter-bar">
+              <input id="stu-search" type="search" placeholder="Search roll number or verified name…">
+              <select id="stu-class-filter">
+                <option value="">All classes</option>
+              </select>
+              <select id="stu-status-filter">
+                <option value="">All statuses</option>
+                <option value="approved">Active (Approved)</option>
+                <option value="suspended">Suspended / Inactive</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Roll No</th>
+                    <th>Verified Name</th>
+                    <th>Class</th>
+                    <th>Account Status</th>
+                    <th>Approved Date</th>
+                    <th>Today Wake</th>
+                    <th>Today Study</th>
+                    <th>7-Day Study</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="stu-table-body"></tbody>
+              </table>
+            </div>
+            <div class="pagination-bar" id="stu-pagination"></div>
+          </article>
+        </section>
+
+        <!-- 4. DAILY WAKE-UP REPORTS -->
+        <section id="sec-wakeup" class="page-section" hidden>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Daily Wake-up Reports</h3>
+                <p>Target: 4:30 AM IST · Deadline: 7:00 AM IST · Historical records preserved</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button id="wake-csv-btn" type="button" class="btn outline sm">Export CSV</button>
+                <button id="wake-pdf-btn" type="button" class="btn secondary-dark sm">Export PDF</button>
+              </div>
+            </div>
+            <div class="filter-bar">
+              <input id="wake-date" type="date">
+              <select id="wake-class-filter">
+                <option value="">All classes</option>
+              </select>
+              <select id="wake-status-filter">
+                <option value="">All wake statuses</option>
+                <option value="confirmed">On-Time Checked In</option>
+                <option value="late">Late Check-in</option>
+                <option value="missed">Missed</option>
+                <option value="pending">Not Checked In</option>
+              </select>
+            </div>
+            <div class="kpi-grid" id="wake-date-kpis" style="margin-bottom:16px"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Roll No</th>
+                    <th>Student Name</th>
+                    <th>Class</th>
+                    <th>Wake Status</th>
+                    <th>Check-in Time (IST)</th>
+                    <th>Reporting Date</th>
+                  </tr>
+                </thead>
+                <tbody id="wake-table-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- 5. STUDY MONITORING -->
+        <section id="sec-study" class="page-section" hidden>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Study Monitoring</h3>
+                <p>Track study sessions, start/end timestamps, and total study duration per student</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button id="study-csv-btn" type="button" class="btn outline sm">Export CSV</button>
+                <button id="study-pdf-btn" type="button" class="btn secondary-dark sm">Export PDF</button>
+              </div>
+            </div>
+            <div class="filter-bar">
+              <input id="study-date" type="date">
+              <select id="study-class-filter">
+                <option value="">All classes</option>
+              </select>
+              <select id="study-status-filter">
+                <option value="">All study statuses</option>
+                <option value="in_progress">Studying Now</option>
+                <option value="paused">Paused</option>
+                <option value="completed">Completed</option>
+                <option value="not_started">Not Started</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Roll No</th>
+                    <th>Student Name</th>
+                    <th>Class</th>
+                    <th>Study Status</th>
+                    <th>Started (IST)</th>
+                    <th>Ended (IST)</th>
+                    <th>Sessions</th>
+                    <th>Total Duration</th>
+                  </tr>
+                </thead>
+                <tbody id="study-table-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- 6. CLASS-WISE REPORTS -->
+        <section id="sec-classes" class="page-section" hidden>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Class-wise Reports & Structure (Classes 9 – 12)</h3>
+                <p>Student counts, teacher assignments, wake-up rates, and study totals by class</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button id="class-csv-btn" type="button" class="btn outline sm">Export CSV</button>
+                <button id="class-pdf-btn" type="button" class="btn secondary-dark sm">Export PDF</button>
+                <button id="open-add-class-btn" type="button" class="btn primary sm">+ Add Class Section</button>
+              </div>
+            </div>
+            <div class="filter-bar">
+              <input id="class-rep-date" type="date">
+            </div>
+            <div id="class-rep-chart" style="margin-bottom:18px"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Class & Section</th>
+                    <th>Approved Students</th>
+                    <th>Assigned Teachers</th>
+                    <th>On-Time</th>
+                    <th>Late</th>
+                    <th>Missed / Pending</th>
+                    <th>Daily Study</th>
+                    <th>7-Day Study</th>
+                  </tr>
+                </thead>
+                <tbody id="classes-table-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- 7. TEACHER MANAGEMENT -->
+        <section id="sec-teachers" class="page-section" hidden>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Teacher Management</h3>
+                <p>Create authorized teacher accounts, assign classes, and control access</p>
+              </div>
+              <button id="open-create-teacher-btn" type="button" class="btn primary sm">+ Create Teacher</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Teacher Name</th>
+                    <th>Assigned Classes</th>
+                    <th>Status</th>
+                    <th>Created (IST)</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="teachers-table-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- 8. DAILY ATTENDANCE -->
+        <section id="sec-attendance" class="page-section" hidden>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Daily Attendance Register</h3>
+                <p>Combined morning check-in and study participation register for any date</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button id="att-csv-btn" type="button" class="btn outline sm">Export CSV</button>
+                <button id="att-pdf-btn" type="button" class="btn secondary-dark sm">Export PDF</button>
+              </div>
+            </div>
+            <div class="filter-bar">
+              <input id="att-date" type="date">
+              <select id="att-class-filter">
+                <option value="">All classes</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Roll No</th>
+                    <th>Student Name</th>
+                    <th>Class</th>
+                    <th>Attendance</th>
+                    <th>Wake Check-in</th>
+                    <th>Study Status</th>
+                    <th>Study Duration</th>
+                  </tr>
+                </thead>
+                <tbody id="att-table-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- 9. WEEKLY ANALYTICS -->
+        <section id="sec-analytics" class="page-section" hidden>
+          <div class="kpi-grid" id="weekly-kpis"></div>
+
+          <div class="grid-2">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>7-Day Morning Check-ins Trend</h3>
+                  <p>Total confirmed + late check-ins per day (IST)</p>
+                </div>
+              </div>
+              <div id="weekly-wake-chart"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>7-Day School Study Duration</h3>
+                  <p>Total minutes studied school-wide per day (IST)</p>
+                </div>
+              </div>
+              <div id="weekly-study-chart"></div>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>7-Day Student Summary</h3>
+                <p>Check-in count and total study duration over the last 7 days</p>
+              </div>
+              <button id="weekly-csv-btn" type="button" class="btn outline sm">Export Weekly CSV</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Roll No</th>
+                    <th>Student Name</th>
+                    <th>Class</th>
+                    <th>Days Checked In (of 7)</th>
+                    <th>On-Time Days</th>
+                    <th>Late Days</th>
+                    <th>7-Day Study Duration</th>
+                  </tr>
+                </thead>
+                <tbody id="weekly-table-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- 10. NOTIFICATIONS -->
+        <section id="sec-notifications" class="page-section" hidden>
+          <div class="grid-2">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Send Official School Notification</h3>
+                  <p>Deliver morning discipline reminders or announcements to students and teachers</p>
+                </div>
+              </div>
+              <form id="notif-form">
+                <label>
+                  Audience
+                  <select id="notif-audience" required>
+                    <option value="all_students">All Approved Students</option>
+                    <option value="class">Specific Class Section</option>
+                    <option value="teachers">All Active Teachers</option>
+                    <option value="all_school">All Active Students & Teachers</option>
+                  </select>
+                </label>
+                <label id="notif-class-wrap" hidden>
+                  Target Class
+                  <select id="notif-class-id"></select>
+                </label>
+                <label>
+                  Title
+                  <input id="notif-title" maxlength="120" required placeholder="e.g. 4:30 AM Morning Study Reminder">
+                </label>
+                <label>
+                  Message
+                  <textarea id="notif-body" rows="3" maxlength="600" required placeholder="Enter your official announcement…"></textarea>
+                </label>
+                <button id="notif-submit-btn" type="submit" class="btn primary">Send Notification</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Recent Sent Notifications</h3>
+                  <p>Latest messages stored in Supabase</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Sent (IST)</th>
+                      <th>Recipient</th>
+                      <th>Title</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="notif-table-body"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 11. AUDIT LOGS -->
+        <section id="sec-audit" class="page-section" hidden>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>System Audit Logs</h3>
+                <p>Permanent record of approvals, rejections, status changes, and school actions</p>
+              </div>
+            </div>
+            <div class="filter-bar">
+              <input id="audit-search" type="search" placeholder="Filter by action, actor, or metadata…">
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Timestamp (IST)</th>
+                    <th>Actor</th>
+                    <th>Action</th>
+                    <th>Target</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-table-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- 12. SCHOOL SETTINGS -->
+        <section id="sec-settings" class="page-section" hidden>
+          <div class="grid-2">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>School Schedule & Pilot Capacity</h3>
+                  <p>Vivekananda Higher Secondary School configuration</p>
+                </div>
+              </div>
+              <form id="settings-form">
+                <label>
+                  Pilot Capacity (1–280 students)
+                  <input id="set-capacity" type="number" min="1" max="280" required>
+                </label>
+                <label>
+                  Default Morning Wake-up Target (IST)
+                  <input id="set-wake" type="time" required>
+                </label>
+                <label>
+                  Daily Reporting Deadline (IST)
+                  <input id="set-deadline" type="time" required>
+                </label>
+                <button type="submit" class="btn primary">Save School Settings</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Morning Reminder Capability Notice</h3>
+                  <p>Transparent web vs. native alarm boundary</p>
+                </div>
+              </div>
+              <p class="muted">RISEUP provides in-app countdown status, browser notifications (while the browser/PWA is open), and school-wide announcements. A standard web browser cannot guarantee an alarm will ring when the browser is completely closed or the device is powered off; a native Android companion app is required for guaranteed offline background alarms.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 13. PROFILE & LOGOUT -->
+        <section id="sec-profile" class="page-section" hidden>
+          <article class="panel" style="max-width:580px">
+            <div class="panel-head">
+              <div>
+                <h3>Principal Profile & Session</h3>
+                <p>Authorized school administrator account</p>
+              </div>
+              <span class="badge badge-success">Active Principal</span>
+            </div>
+            <div style="display:grid;gap:12px;font-size:14px;margin-bottom:20px">
+              <div><span class="muted">Name:</span> <strong id="prof-name">—</strong></div>
+              <div><span class="muted">Official Email:</span> <strong id="prof-email">—</strong></div>
+              <div><span class="muted">Role:</span> <strong>Principal (Highest School Administrator)</strong></div>
+              <div><span class="muted">School:</span> <strong id="prof-school">Vivekananda Higher Secondary School</strong></div>
+              <div><span class="muted">Timezone:</span> <strong>Asia/Kolkata (IST)</strong></div>
+            </div>
+            <button id="profile-logout-btn" type="button" class="btn danger">Sign Out Securely</button>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- View Registration Request Dialog -->
+  <dialog id="view-request-dialog" class="app-dialog">
+    <div class="dialog-body">
+      <div class="eyebrow">REGISTRATION RECORD</div>
+      <h3>Registration Request Details</h3>
+      <div id="view-request-content" style="display:grid;gap:10px;font-size:14px"></div>
+      <div class="dialog-actions">
+        <button type="button" id="close-view-request" class="btn outline">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Approval Dialog -->
+  <dialog id="approval-dialog" class="app-dialog" aria-labelledby="approval-title">
+    <form id="approval-form" class="dialog-body">
+      <div class="eyebrow">STUDENT VERIFICATION</div>
+      <h3 id="approval-title">Verify & Approve Registration</h3>
+      <p id="approval-summary" class="muted">Verify the student's official school details.</p>
+      <label>
+        Verified Student Name (as per school register)
+        <input id="verified-name" name="verified_name" maxlength="120" required autocomplete="off" placeholder="Enter official full name">
+      </label>
+      <label>
+        Assigned Section
+        <input id="verified-section" name="section" maxlength="10" required autocomplete="off" placeholder="Example: A">
+      </label>
+      <p id="approval-error" class="message error"></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-approval" class="btn outline">Cancel</button>
+        <button type="submit" id="confirm-approval" class="btn primary">Confirm Approval</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Reject Dialog with Rejection Reason -->
+  <dialog id="reject-dialog" class="app-dialog" aria-labelledby="reject-title">
+    <form id="reject-form" class="dialog-body">
+      <div class="eyebrow">REGISTRATION REJECTION</div>
+      <h3 id="reject-title">Reject Registration Request</h3>
+      <p id="reject-summary" class="muted">This request will be marked rejected and retained in school audit history.</p>
+      <label>
+        Rejection Reason (required for audit log)
+        <textarea id="reject-reason-input" rows="3" maxlength="300" required placeholder="e.g. Roll number does not match Class 10 school register"></textarea>
+      </label>
+      <p id="reject-error" class="message error"></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-reject" class="btn outline">Cancel</button>
+        <button type="submit" id="confirm-reject" class="btn danger">Confirm Rejection</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Create Teacher Dialog -->
+  <dialog id="create-teacher-dialog" class="app-dialog">
+    <form id="create-teacher-form" class="dialog-body">
+      <div class="eyebrow">STAFF PROVISIONING</div>
+      <h3>Create Teacher Account</h3>
+      <label>
+        Full Name
+        <input id="teacher-name-input" required maxlength="120" placeholder="e.g. Mrs. Kavitha R">
+      </label>
+      <label>
+        Official Email
+        <input id="teacher-email-input" type="email" required placeholder="teacher@vhss.edu">
+      </label>
+      <label>
+        Temporary Password (8+ chars)
+        <input id="teacher-pass-input" type="password" minlength="8" maxlength="72" required placeholder="Minimum 8 characters">
+      </label>
+      <div>
+        <span style="font-size:13px;font-weight:700;display:block;margin-bottom:6px">Assign Classes (optional)</span>
+        <div id="create-teacher-classes" class="checkbox-grid"></div>
+      </div>
+      <p id="create-teacher-error" class="message error"></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-create-teacher" class="btn outline">Cancel</button>
+        <button type="submit" id="confirm-create-teacher" class="btn primary">Create Teacher</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Assign Teacher Classes Dialog -->
+  <dialog id="assign-classes-dialog" class="app-dialog">
+    <form id="assign-classes-form" class="dialog-body">
+      <div class="eyebrow">CLASS ASSIGNMENT</div>
+      <h3 id="assign-classes-title">Assign Classes</h3>
+      <div id="assign-classes-list" class="checkbox-grid"></div>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-assign-classes" class="btn outline">Cancel</button>
+        <button type="submit" id="confirm-assign-classes" class="btn primary">Save Assignments</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Add Class Dialog -->
+  <dialog id="add-class-dialog" class="app-dialog">
+    <form id="add-class-form" class="dialog-body">
+      <div class="eyebrow">SCHOOL STRUCTURE</div>
+      <h3>Add Class Section</h3>
+      <label>
+        Class Number
+        <select id="new-class-number" required>
+          <option value="9">Class 9</option>
+          <option value="10">Class 10</option>
+          <option value="11">Class 11</option>
+          <option value="12">Class 12</option>
+        </select>
+      </label>
+      <label>
+        Section (e.g. A, B, C)
+        <input id="new-class-section" required maxlength="10" placeholder="A">
+      </label>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-add-class" class="btn outline">Cancel</button>
+        <button type="submit" class="btn primary">Create Class</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Student Detail & History Dialog -->
+  <dialog id="student-detail-dialog" class="app-dialog wide">
+    <div class="dialog-body">
+      <div class="panel-head" style="margin-bottom:0">
+        <div>
+          <h3 id="stu-modal-title">Student Record</h3>
+          <p id="stu-modal-sub" class="muted"></p>
+        </div>
+        <button type="button" id="close-stu-modal" class="btn outline sm">Close</button>
+      </div>
+      <div id="stu-modal-meta" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;background:var(--bg);padding:12px;border-radius:10px;font-size:12px"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Wake Status</th>
+              <th>Check-in Time</th>
+              <th>Study Status</th>
+              <th>Sessions</th>
+              <th>Study Duration</th>
+            </tr>
+          </thead>
+          <tbody id="stu-modal-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="../js/principal.js"></script>
+</body>
+</html>

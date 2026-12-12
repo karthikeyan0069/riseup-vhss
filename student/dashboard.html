@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101C36">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <title>Student Dashboard · RISEUP – VHSS</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Student navigation">
+      <div class="sidebar-head">
+        <a class="brand light" href="../index.html">
+          <span class="brand-mark">R</span>
+          <span>RISEUP <small>VHSS</small></span>
+        </a>
+      </div>
+
+      <div class="sidebar-role">
+        <span>Student Portal</span>
+        <strong id="sidebar-student-name">Loading…</strong>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-section="home">Home</button>
+        <button type="button" class="nav-item" data-section="checkin">Morning Check-in</button>
+        <button type="button" class="nav-item" data-section="timer">Study Timer</button>
+        <button type="button" class="nav-item" data-section="progress">My Progress</button>
+        <button type="button" class="nav-item" data-section="history">History</button>
+        <button type="button" class="nav-item" data-section="profile">Profile</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button id="logout" type="button" class="btn secondary full">Sign out</button>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="main-topbar">
+        <div class="main-topbar-left">
+          <button id="menu-toggle" type="button" class="menu-toggle" aria-label="Open menu">☰</button>
+          <div class="main-topbar-title">
+            <h2 id="page-title">Home</h2>
+            <p id="student-meta">Loading your school profile…</p>
+          </div>
+        </div>
+        <div class="main-topbar-right">
+          <span id="ist-clock" class="ist-clock">IST</span>
+          <button id="refresh-btn" type="button" class="btn outline sm">Refresh</button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- HOME SECTION -->
+        <section id="sec-home" class="page-section">
+          <div class="student-banner">
+            <div>
+              <div class="eyebrow" id="today-date-label">VIVEKANANDA HIGHER SECONDARY SCHOOL</div>
+              <h1 id="greeting">Good morning</h1>
+              <p id="motivation-quote">Discipline creates success. Your future starts this morning.</p>
+            </div>
+            <div class="streak-pill">
+              <strong id="streak-count">0 days</strong>
+              <span>Current Streak</span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- Morning Status Card -->
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Morning Wake-up Status</h3>
+                  <p>Target: <strong>4:30 AM</strong> · Deadline: <strong>7:00 AM IST</strong></p>
+                </div>
+                <div id="home-wake-badge"><span class="badge badge-muted">Loading…</span></div>
+              </div>
+              <p class="muted" id="home-wake-detail">Confirm your morning wake-up once you are up and ready.</p>
+              <p id="inapp-reminder-banner" style="font-size:12px;font-weight:700;color:var(--navy);margin:8px 0 0"></p>
+              <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+                <button id="awake-btn" type="button" class="awake-btn">I'M AWAKE</button>
+                <span id="wake-time-label" class="muted"></span>
+              </div>
+            </article>
+
+            <!-- Quick Study Card -->
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Today's Study Session</h3>
+                  <p>Server-verified study timer</p>
+                </div>
+                <div id="home-study-badge"><span class="badge badge-muted">Not Started</span></div>
+              </div>
+              <div class="timer-display" id="home-timer-display">00:00:00</div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button id="home-start-btn" type="button" class="btn secondary-dark">START STUDYING</button>
+                <button id="home-pause-btn" type="button" class="btn outline" hidden>PAUSE</button>
+                <button id="home-resume-btn" type="button" class="btn primary" hidden>RESUME</button>
+                <button id="home-stop-btn" type="button" class="btn danger" hidden>STOP STUDYING</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card accent">
+              <span>Today's Study Time</span>
+              <strong id="kpi-today-study">0m</strong>
+              <small id="kpi-goal-sub">Goal: 60m</small>
+            </article>
+            <article class="kpi-card">
+              <span>Weekly Study Time</span>
+              <strong id="kpi-week-study">0m</strong>
+              <small>Last 7 days (IST)</small>
+            </article>
+            <article class="kpi-card success">
+              <span>Completed Sessions</span>
+              <strong id="kpi-sessions">0</strong>
+              <small>Today</small>
+            </article>
+            <article class="kpi-card">
+              <span>Weekly Consistency</span>
+              <strong id="kpi-consistency">0/7</strong>
+              <small>Days checked in</small>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Weekly Study Progress</h3>
+                <p>Daily study minutes over the last 7 days (IST)</p>
+              </div>
+            </div>
+            <div id="home-weekly-chart"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>School Announcements & Reminders</h3>
+                <p>Official notifications from your Principal</p>
+              </div>
+            </div>
+            <div id="student-notifs-list"><div class="empty-state">No announcements yet.</div></div>
+          </article>
+        </section>
+
+        <!-- MORNING CHECK-IN SECTION -->
+        <section id="sec-checkin" class="page-section" hidden>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Daily Morning Confirmation</h3>
+                <p>Target wake-up: 4:30 AM IST · Reporting deadline: 7:00 AM IST</p>
+              </div>
+              <div id="checkin-wake-badge"></div>
+            </div>
+            <p class="muted" id="checkin-detail">Loading check-in details…</p>
+            <div style="margin-top:18px">
+              <button id="awake-btn-2" type="button" class="awake-btn">I'M AWAKE</button>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Morning Reminders & Browser Notifications</h3>
+                <p>Stay on track for your 4:30 AM wake-up target</p>
+              </div>
+            </div>
+            <p class="muted">You can enable browser notifications for reminders while RISEUP is open or installed as a PWA on your home screen.</p>
+            <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <button id="enable-notif-btn" type="button" class="btn primary">Enable Browser Reminders</button>
+              <span id="notif-status-text" class="muted"></span>
+            </div>
+            <div class="notice">
+              <strong>Important limitation:</strong> A web browser cannot guarantee an alarm will ring if the browser is completely closed or the phone is switched off. For a guaranteed 4:30 AM alarm, set your phone's built-in alarm clock alongside RISEUP (or use the planned native Android app).
+            </div>
+          </article>
+        </section>
+
+        <!-- STUDY TIMER SECTION -->
+        <section id="sec-timer" class="page-section" hidden>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Focused Study Timer</h3>
+                <p>Timestamps are recorded on the server so refreshing never loses your progress</p>
+              </div>
+              <div id="timer-study-badge"></div>
+            </div>
+
+            <div style="max-width:340px;margin-bottom:16px">
+              <label>
+                Subject (optional)
+                <select id="subject-select">
+                  <option value="">General Study</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="timer-display" id="full-timer-display">00:00:00</div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+              <button id="timer-start-btn" type="button" class="btn primary lg">START STUDYING</button>
+              <button id="timer-pause-btn" type="button" class="btn outline lg" hidden>PAUSE</button>
+              <button id="timer-resume-btn" type="button" class="btn primary lg" hidden>RESUME</button>
+              <button id="timer-stop-btn" type="button" class="btn danger lg" hidden>STOP STUDYING</button>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Today's Study Segments</h3>
+                <p>Server-recorded segments for today</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>Started (IST)</th>
+                    <th>Ended (IST)</th>
+                    <th>Duration</th>
+                  </tr>
+                </thead>
+                <tbody id="today-segments-body">
+                  <tr><td colspan="4" class="muted">No study segments today.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- MY PROGRESS SECTION -->
+        <section id="sec-progress" class="page-section" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Daily Study Goal</h3>
+                <p id="goal-progress-text">0m / 60m completed today</p>
+              </div>
+              <span class="badge badge-navy" id="goal-pct-badge">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="goal-progress-bar" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>7-Day Study Duration</h3>
+                  <p>Minutes studied per day</p>
+                </div>
+              </div>
+              <div id="progress-chart"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Consistency & Streak</h3>
+                  <p>Last 30 days overview</p>
+                </div>
+              </div>
+              <div class="kpi-grid" style="margin-bottom:0">
+                <div class="kpi-card">
+                  <span>Current Streak</span>
+                  <strong id="prog-streak">0 days</strong>
+                </div>
+                <div class="kpi-card">
+                  <span>30-Day Check-ins</span>
+                  <strong id="prog-30d-checkins">0</strong>
+                </div>
+                <div class="kpi-card">
+                  <span>30-Day Study</span>
+                  <strong id="prog-30d-study">0m</strong>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- HISTORY SECTION -->
+        <section id="sec-history" class="page-section" hidden>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Personal Morning & Study History</h3>
+                <p>Your last 30 days of saved records (Asia/Kolkata)</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Wake Status</th>
+                    <th>Check-in Time</th>
+                    <th>Study Status</th>
+                    <th>Sessions</th>
+                    <th>Total Study Time</th>
+                  </tr>
+                </thead>
+                <tbody id="history-body">
+                  <tr><td colspan="6" class="muted">Loading history…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- PROFILE SECTION -->
+        <section id="sec-profile" class="page-section" hidden>
+          <div class="grid-2">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Verified Student Details</h3>
+                  <p>Managed by school administration</p>
+                </div>
+              </div>
+              <div style="display:grid;gap:10px;font-size:14px">
+                <div><span class="muted">Verified Name:</span> <strong id="prof-name">—</strong></div>
+                <div><span class="muted">Roll Number:</span> <strong id="prof-roll">—</strong></div>
+                <div><span class="muted">Class & Section:</span> <strong id="prof-class">—</strong></div>
+                <div><span class="muted">Status:</span> <span id="prof-status" class="badge badge-success">Approved</span></div>
+                <div><span class="muted">Approved On:</span> <strong id="prof-approved-at">—</strong></div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Personal Study Goal</h3>
+                  <p>Set your daily morning study target</p>
+                </div>
+              </div>
+              <form id="goal-form">
+                <label>
+                  Daily Study Target (minutes, 15–360)
+                  <input id="goal-minutes-input" type="number" min="15" max="360" step="5" value="60" required>
+                </label>
+                <button type="submit" class="btn primary">Save Goal</button>
+              </form>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../js/student.js"></script>
+</body>
+</html>

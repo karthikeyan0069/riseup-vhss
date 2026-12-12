@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101C36">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Login · RISEUP – VHSS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">R</span>
+      <span>RISEUP <small>VHSS</small></span>
+    </a>
+    <a class="text-link" href="register.html">Student Register</a>
+  </header>
+
+  <main class="auth-wrap">
+    <section class="auth-card">
+      <div class="eyebrow">SECURE SCHOOL PORTAL</div>
+      <h1>Welcome back</h1>
+      <p class="muted">Choose your account type to continue.</p>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" data-tab="student" role="tab" aria-selected="true">Student</button>
+        <button type="button" class="tab" data-tab="staff" role="tab" aria-selected="false">Principal / Teacher</button>
+      </div>
+
+      <form id="student-login-form" novalidate>
+        <label>
+          Roll Number
+          <input
+            type="text"
+            name="loginId"
+            inputmode="numeric"
+            pattern="[0-9]{1,6}"
+            maxlength="6"
+            required
+            autocomplete="off"
+            placeholder="e.g. 0071 or 01">
+        </label>
+
+        <label>
+          Class
+          <select name="classNumber" required>
+            <option value="">Select class</option>
+            <option value="9">Class 9</option>
+            <option value="10">Class 10</option>
+            <option value="11">Class 11</option>
+            <option value="12">Class 12</option>
+          </select>
+        </label>
+
+        <label>
+          Password
+          <div class="input-pass-wrap">
+            <input
+              id="student-password"
+              type="password"
+              name="password"
+              autocomplete="current-password"
+              required
+              minlength="8"
+              placeholder="Your password">
+            <button type="button" class="toggle-pass" data-target="student-password">Show</button>
+          </div>
+        </label>
+
+        <button class="btn primary full" type="submit">Student Login</button>
+        <p id="student-message" class="message" role="status"></p>
+        <p class="muted small">New student? <a href="register.html">Register here</a></p>
+      </form>
+
+      <form id="staff-login-form" hidden novalidate>
+        <label>
+          Official Email
+          <input
+            type="email"
+            name="email"
+            required
+            autocomplete="username"
+            placeholder="Enter your official email">
+        </label>
+
+        <label>
+          Password
+          <div class="input-pass-wrap">
+            <input
+              id="staff-password"
+              type="password"
+              name="password"
+              required
+              autocomplete="current-password"
+              placeholder="Enter your password">
+            <button type="button" class="toggle-pass" data-target="staff-password">Show</button>
+          </div>
+        </label>
+
+        <button class="btn primary full" type="submit">Staff Login</button>
+        <p id="staff-message" class="message" role="status"></p>
+        <p class="muted small">Staff accounts are created by the Principal. <a href="principal/login.html">Dedicated Principal Login →</a></p>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>
